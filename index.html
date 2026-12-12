@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Does America Owe $40 Trillion? (Explained Like You’re 5)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#04091a',
+                            900: '#081229',
+                            850: '#0d1b3e',
+                            800: '#132654',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-[#04091a] via-[#0a1636] to-[#111e4a] text-slate-100 min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Top Reading Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-slate-900/80 z-50 backdrop-blur-sm">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 w-0 transition-all duration-150 ease-out"></div>
+    </div>
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-indigo-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-sky-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Navigation & Controls Bar -->
+    <header class="sticky top-1.5 z-40 mx-auto max-w-5xl px-4 sm:px-6 pt-3">
+        <nav class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-slate-900/75 backdrop-blur-md border border-blue-400/15 shadow-lg shadow-slate-950/50">
+            <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-500 text-white font-bold text-sm shadow-inner">
+                    $40T
+                </span>
+                <span class="text-sm font-semibold tracking-tight text-slate-200 hidden sm:inline">Fiscal Briefing</span>
+            </div>
+
+            <!-- Quick Section Jump Links -->
+            <div class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+                <a href="#milestone" class="hover:text-sky-300 transition-colors">Milestone</a>
+                <a href="#creditors" class="hover:text-sky-300 transition-colors">Creditors</a>
+                <a href="#interest" class="hover:text-sky-300 transition-colors">Interest</a>
+                <a href="#history" class="hover:text-sky-300 transition-colors">History</a>
+                <a href="#strategies" class="hover:text-sky-300 transition-colors">Strategies</a>
+            </div>
+
+            <!-- Readability Font Size Adjuster -->
+            <div class="flex items-center gap-1.5 bg-slate-950/60 p-1 rounded-xl border border-slate-700/50" role="group" aria-label="Text size toggle">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 px-2 font-medium">Text</span>
+                <button id="btn-font-normal" onclick="setFontSize('normal')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow transition-all cursor-pointer">
+                    Normal
+                </button>
+                <button id="btn-font-large" onclick="setFontSize('large')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                    Large
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="mx-auto max-w-5xl px-4 sm:px-6 pt-10 pb-24">
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative rounded-3xl bg-gradient-to-b from-slate-900/80 to-slate-900/40 backdrop-blur-xl border border-blue-400/20 p-6 sm:p-10 md:p-12 shadow-2xl shadow-slate-950/60 mb-12">
+            <!-- Meta Badges -->
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                    Politics / Economy
+                </span>
+                <time datetime="2026-12-12" class="text-xs sm:text-sm font-medium text-slate-400">
+                    December 12, 2026
+                </time>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-5 max-w-4xl">
+                Who Does America Owe <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300">$40 Trillion?</span>
+                <span class="block text-xl sm:text-2xl md:text-3xl font-bold text-slate-300 mt-2">(Explained Like You’re 5)</span>
+            </h1>
+
+            <p class="article-body text-slate-300 text-base sm:text-lg leading-[1.7] max-w-[72ch] mb-10">
+                America’s national debt has crossed a historic threshold. Here is a clear, plain-English breakdown of how the bill grew past $40 trillion, who holds the IOUs, why interest costs are surging, and what options exist to keep the global economy steady.
+            </p>
+
+            <!-- Key Highlight Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Stat 1 -->
+                <div class="rounded-2xl bg-slate-950/60 border border-blue-400/20 p-5 hover:border-sky-400/40 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-300">National Debt</span>
+                        <span class="text-xs text-slate-400">Nov 2026</span>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-1">$40.6T</div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Accumulated from persistent annual budget deficits.</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="rounded-2xl bg-slate-950/60 border border-blue-400/20 p-5 hover:border-sky-400/40 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Public Debt-to-GDP</span>
+                        <span class="text-xs text-slate-400">FY 2026</span>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-1">~100%</div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Publicly held debt now equals the size of the U.S. economy.</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="rounded-2xl bg-slate-950/60 border border-blue-400/20 p-5 hover:border-sky-400/40 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Net Interest Cost</span>
+                        <span class="text-xs text-slate-400">2036 Est.</span>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-1">$2.1T<span class="text-base font-normal text-slate-400">/yr</span></div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Projected annual interest bill within a decade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EDITORIAL NARRATIVE & CARDS -->
+        <div class="space-y-8">
+
+            <!-- Section 1: The $40.6 Trillion Milestone -->
+            <article id="milestone" class="scroll-mt-24 rounded-3xl bg-slate-900/55 backdrop-blur-md border border-blue-400/15 p-6 sm:p-9 shadow-xl hover:border-blue-400/30 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/20 font-bold text-sm">01</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">The $40.6 Trillion Milestone</h2>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=34s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-3 py-1.5 rounded-full border border-sky-400/20 transition-colors">
+                        <span>Ref 00:34</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+                <div class="article-body text-slate-200/95 leading-[1.7] max-w-[72ch] space-y-4">
+                    <p>
+                        Imagine a household that earns $4,000 a month in paychecks, yet spends $5,000 every month on bills, groceries, and home repairs. To cover that extra $1,000 shortfall, the household puts the difference on a credit card. Repeat that habit over many years, and the unpaid balance balloons.
+                    </p>
+                    <p>
+                        As of <strong class="text-white font-semibold">November 2026</strong>, the national debt of the United States reached approximately <strong class="text-sky-300 font-semibold">$40.6 trillion</strong>. Just like that household budget, this staggering sum is the result of years of persistent <strong class="text-white font-semibold">budget deficits</strong>—years where federal government spending has consistently exceeded the money collected through tax revenue.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Section 2: Who Holds the Debt? -->
+            <article id="creditors" class="scroll-mt-24 rounded-3xl bg-slate-900/55 backdrop-blur-md border border-blue-400/15 p-6 sm:p-9 shadow-xl hover:border-blue-400/30 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300 border border-indigo-400/20 font-bold text-sm">02</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Who Holds the Debt?</h2>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=169s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-3 py-1.5 rounded-full border border-sky-400/20 transition-colors">
+                        <span>Ref 02:49</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+                <div class="article-body text-slate-200/95 leading-[1.7] max-w-[72ch] space-y-5">
+                    <p>
+                        America doesn't swipe a single giant credit card at one bank. Instead, the U.S. Treasury finances its borrowing by issuing official IOUs called <strong class="text-white font-semibold">United States Treasury securities</strong> (such as bills, notes, and bonds). People and institutions buy these securities because the U.S. government promises to pay them back with interest.
+                    </p>
+                    <p>
+                        Rather than being owed to a single country, this debt is spread across a vast, interconnected network of creditors:
+                    </p>
+                </div>
+
+                <!-- 4 Creditor Pillars -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="rounded-2xl bg-slate-950/50 border border-slate-700/50 p-4">
+                        <div class="text-sky-400 font-semibold text-sm mb-1">Domestic Investors</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Everyday American savers, mutual funds, pension plans, and state/local governments.</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/50 border border-slate-700/50 p-4">
+                        <div class="text-indigo-400 font-semibold text-sm mb-1">Foreign Investors</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Overseas central banks, sovereign wealth funds, and international private investors.</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/50 border border-slate-700/50 p-4">
+                        <div class="text-blue-400 font-semibold text-sm mb-1">Financial Institutions & Fed</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Commercial banks, insurance companies, and the U.S. Federal Reserve.</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/50 border border-slate-700/50 p-4">
+                        <div class="text-cyan-400 font-semibold text-sm mb-1">Government Trust Funds</div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Intragovernmental holdings like Social Security and Medicare reserves invested in Treasuries.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Section 3: The Rising Cost of Interest + Interactive Visual Comparison -->
+            <article id="interest" class="scroll-mt-24 rounded-3xl bg-slate-900/55 backdrop-blur-md border border-blue-400/15 p-6 sm:p-9 shadow-xl hover:border-blue-400/30 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/20 font-bold text-sm">03</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">The Rising Cost of Interest</h2>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=396s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-3 py-1.5 rounded-full border border-sky-400/20 transition-colors">
+                        <span>Ref 06:36</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+
+                <div class="article-body text-slate-200/95 leading-[1.7] max-w-[72ch] space-y-4">
+                    <p>
+                        Borrowing money isn't free. Just like paying interest on a mortgage or credit card, the U.S. government must pay interest to everyone holding its Treasury securities. As total debt grows and interest rates adjust, those payments become a major fiscal challenge.
+                    </p>
+                    <p>
+                        Current projections suggest that annual <strong class="text-amber-300 font-semibold">net interest payments could reach $2.1 trillion by 2036</strong>. Every dollar spent just servicing past debt is a dollar unavailable for national defense, infrastructure, education, healthcare, or tax relief—potentially crowding out key national priorities.
+                    </p>
+                </div>
+
+                <!-- Interactive Scale & Perspective Box -->
+                <div class="mt-7 rounded-2xl bg-slate-950/65 border border-blue-400/20 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Interactive Perspective Explorer</h3>
+                            <p class="text-xs text-slate-400">Toggle between the headline figures to visualize their scale</p>
+                        </div>
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-xl border border-slate-700/60">
+                            <button id="tab-debt" onclick="switchMetric('debt')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white transition-all cursor-pointer">
+                                $40.6T Total Debt
+                            </button>
+                            <button id="tab-interest" onclick="switchMetric('interest')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                                $2.1T Interest (2036)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="metric-display" class="space-y-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </article>
+
+            <!-- Section 4 & 5 Grid: Debt-to-GDP & America's Borrowing Advantage -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Section 4: Debt-to-GDP & Historical Lessons -->
+                <article id="history" class="scroll-mt-24 rounded-3xl bg-slate-900/55 backdrop-blur-md border border-blue-400/15 p-6 sm:p-8 shadow-xl hover:border-blue-400/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-400/20 font-bold text-sm">04</span>
+                                <h2 class="font-display text-xl font-bold text-white">Debt-to-GDP &amp; History</h2>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=496s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-2.5 py-1 rounded-full border border-sky-400/20">
+                                <span>08:16</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                        <div class="article-body text-slate-200/95 leading-[1.7] space-y-4">
+                            <p>
+                                Economists measure debt against the size of the entire economy—known as the <strong class="text-white font-semibold">Debt-to-GDP ratio</strong>. In fiscal year 2026, publicly held U.S. debt reached roughly <strong class="text-emerald-300 font-semibold">100% of GDP</strong>, meaning the public debt matches a full year of American economic output.
+                            </p>
+                            <p>
+                                While that milestone serves as a clear warning sign, history offers perspective. Following <strong class="text-white font-semibold">World War II</strong>, the U.S. also carried massive wartime debt, yet decades of strong economic growth gradually shrank the debt burden relative to the expanding economy.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                        <span>Key Lesson:</span>
+                        <span class="text-emerald-300 font-medium">Growth can outpace debt over time</span>
+                    </div>
+                </article>
+
+                <!-- Section 5: America's Borrowing Advantage -->
+                <article class="rounded-3xl bg-slate-900/55 backdrop-blur-md border border-blue-400/15 p-6 sm:p-8 shadow-xl hover:border-blue-400/30 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/20 font-bold text-sm">05</span>
+                                <h2 class="font-display text-xl font-bold text-white">America’s Borrowing Advantage</h2>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=679s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-2.5 py-1 rounded-full border border-sky-400/20">
+                                <span>11:19</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                        <div class="article-body text-slate-200/95 leading-[1.7] space-y-4">
+                            <p>
+                                Why can the United States borrow on such a massive scale when smaller nations would face immediate crisis? Because <strong class="text-white font-semibold">U.S. government bonds are widely trusted global safe-haven assets</strong>.
+                            </p>
+                            <p>
+                                Furthermore, the U.S. borrows in its <strong class="text-sky-300 font-semibold">own currency—the U.S. dollar</strong>—which serves as the backbone of global trade and central bank reserves. This privileged position allows America to maintain a central role in international finance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                        <span>Core Advantage:</span>
+                        <span class="text-sky-300 font-medium">Dollar reserve status &amp; deep bond liquidity</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Section 6: Long-Term Risks & Global Ripple Effects -->
+            <article class="rounded-3xl bg-gradient-to-r from-slate-900/75 via-indigo-950/50 to-slate-900/75 backdrop-blur-md border border-indigo-400/25 p-6 sm:p-9 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/15 text-rose-300 border border-rose-400/25 font-bold text-sm">06</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Long-Term Risks &amp; Global Ripple Effects</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=742s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-2.5 py-1 rounded-full border border-sky-400/20">
+                            <span>Ref 12:22</span>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=993s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-2.5 py-1 rounded-full border border-sky-400/20">
+                            <span>Ref 16:33</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="article-body text-slate-200/95 leading-[1.7] max-w-[72ch] space-y-4">
+                    <p>
+                        Even with the dollar’s strength, America’s borrowing power is not an unlimited blank check. Persistent budget deficits and climbing interest costs create serious long-term risks because the entire system rests on <strong class="text-white font-semibold">investor confidence</strong>—the belief that the U.S. will always honor its obligations reliably.
+                    </p>
+                    <p>
+                        Because the modern global financial system is deeply intertwined with U.S. Treasury debt—used as collateral and benchmark pricing across continents—any significant loss of confidence in American debt wouldn't stay contained inside the United States. It could spark higher borrowing costs, market turmoil, and widespread economic consequences far beyond American borders.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Section 7: Interactive 4 Debt Management Strategies Explorer -->
+            <section id="strategies" class="scroll-mt-24 rounded-3xl bg-slate-900/65 backdrop-blur-xl border border-blue-400/25 p-6 sm:p-9 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/30 font-bold text-sm">07</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">4 Potential Strategies to Manage the Debt</h2>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=889s" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-300 hover:text-sky-200 bg-sky-950/60 px-3 py-1.5 rounded-full border border-sky-400/20 transition-colors">
+                        <span>Ref 14:49</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+                <p class="article-body text-slate-300 leading-[1.7] max-w-[72ch] mb-6">
+                    How do countries bring a massive national debt under control? Economists point to four primary levers—each with its own rewards and political trade-offs. Select a strategy below to explore how it works:
+                </p>
+
+                <!-- Interactive Strategy Selector Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist">
+                    <button onclick="selectStrategy(0)" id="strat-btn-0" class="strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-blue-600/25 border-sky-400 shadow-lg shadow-sky-950/40">
+                        <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1">Strategy 01</div>
+                        <div class="font-display font-bold text-white text-sm sm:text-base">Foster Economic Growth</div>
+                    </button>
+
+                    <button onclick="selectStrategy(1)" id="strat-btn-1" class="strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-slate-950/50 border-slate-700/60 hover:border-slate-500">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Strategy 02</div>
+                        <div class="font-display font-bold text-slate-200 text-sm sm:text-base">Increase Taxes</div>
+                    </button>
+
+                    <button onclick="selectStrategy(2)" id="strat-btn-2" class="strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-slate-950/50 border-slate-700/60 hover:border-slate-500">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Strategy 03</div>
+                        <div class="font-display font-bold text-slate-200 text-sm sm:text-base">Reduce Spending</div>
+                    </button>
+
+                    <button onclick="selectStrategy(3)" id="strat-btn-3" class="strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-slate-950/50 border-slate-700/60 hover:border-slate-500">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Strategy 04</div>
+                        <div class="font-display font-bold text-slate-200 text-sm sm:text-base">Controlled Inflation</div>
+                    </button>
+                </div>
+
+                <!-- Active Strategy Detail Card -->
+                <div id="strategy-panel" class="rounded-2xl bg-slate-950/70 border border-blue-400/20 p-6 sm:p-7 transition-all">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 3. SOURCES & TIMESTAMP DIRECTORY FOOTER -->
+        <footer class="mt-14 rounded-3xl bg-slate-950/70 border border-slate-800/90 p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-white">Source &amp; Reference Timestamps</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Based on the documentary explainer: <span class="text-slate-200 font-medium">“Who Does America Owe $40 Trillion? (Explained Like You’re 5)”</span>
+                    </p>
+                </div>
+                <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-950/60 transition-all shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Watch Original Video</span>
+                </a>
+            </div>
+
+            <!-- Timestamp Pills -->
+            <div class="pt-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Jump to Key Moments</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=34s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">00:34</strong> — $40.6T Debt Milestone
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=169s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">02:49</strong> — U.S. Treasury Holders
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=396s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">06:36</strong> — $2.1T Interest by 2036
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=496s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">08:16</strong> — 100% Debt-to-GDP &amp; WWII
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=679s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">11:19</strong> — Global Bond Trust
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=742s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">12:22</strong> — Investor Confidence Risks
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=889s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">14:49</strong> — 4 Debt Strategies
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Cl-YwPVl4EM&t=993s" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-xs text-slate-300 hover:text-sky-300 transition-colors">
+                        <strong class="text-sky-400">16:33</strong> — Global Financial Ripple Effects
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Interactive Vanilla JS Logic -->
+    <script>
+        // 1. Reading Progress Bar Logic
+        function updateReadingProgress() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('reading-progress').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        }
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        window.addEventListener('resize', updateReadingProgress);
+
+        // 2. Font Size Readability Adjuster
+        function setFontSize(size) {
+            const bodies = document.querySelectorAll('.article-body');
+            const btnNormal = document.getElementById('btn-font-normal');
+            const btnLarge = document.getElementById('btn-font-large');
+
+            if (size === 'large') {
+                bodies.forEach(el => {
+                    el.classList.remove('text-base', 'sm:text-lg');
+                    el.classList.add('text-lg', 'sm:text-xl');
+                });
+                btnLarge.classList.add('bg-blue-600', 'text-white', 'shadow');
+                btnLarge.classList.remove('text-slate-300');
+                btnNormal.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                btnNormal.classList.add('text-slate-300');
+            } else {
+                bodies.forEach(el => {
+                    el.classList.remove('text-lg', 'sm:text-xl');
+                    el.classList.add('text-base', 'sm:text-lg');
+                });
+                btnNormal.classList.add('bg-blue-600', 'text-white', 'shadow');
+                btnNormal.classList.remove('text-slate-300');
+                btnLarge.classList.remove('bg-blue-600', 'text-white', 'shadow');
+                btnLarge.classList.add('text-slate-300');
+            }
+        }
+
+        // 3. Interactive Metric Comparison Explorer ($40.6T vs $2.1T Interest)
+        const metricsData = {
+            debt: {
+                badge: "November 2026 Snapshot",
+                figure: "$40.6 Trillion",
+                subtitle: "Total U.S. National Debt (~100% Public Debt-to-GDP)",
+                barPercent: "100%",
+                barColor: "from-sky-400 to-indigo-500",
+                eli5: "If you stacked $1 bills up to $40.6 trillion, the pile would stretch millions of miles into space—far beyond the Moon. It represents decades of annual shortfalls where federal spending outpaced tax receipts.",
+                takeaway: "Matches roughly one full year of total U.S. economic output (GDP)."
+            },
+            interest: {
+                badge: "2036 Annual Projection",
+                figure: "$2.1 Trillion / Year",
+                subtitle: "Projected Net Interest Payments on the National Debt",
+                barPercent: "52%",
+                barColor: "from-amber-400 to-orange-500",
+                eli5: "Think of this as the 'minimum interest fee' America pays each year just to keep its IOUs current—without paying down a single dollar of the original $40.6 trillion principal.",
+                takeaway: "That's roughly $5.75 billion every single day spent purely on interest costs."
+            }
+        };
+
+        function switchMetric(type) {
+            const data = metricsData[type];
+            const container = document.getElementById('metric-display');
+            const tabDebt = document.getElementById('tab-debt');
+            const tabInterest = document.getElementById('tab-interest');
+
+            if (type === 'debt') {
+                tabDebt.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white transition-all cursor-pointer";
+                tabInterest.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer";
+            } else {
+                tabInterest.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white transition-all cursor-pointer";
+                tabDebt.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer";
+            }
+
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-semibold text-sky-300 uppercase tracking-wider">${data.badge}</span>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">${data.figure}</div>
+                        <div class="text-xs sm:text-sm text-slate-300">${data.subtitle}</div>
+                    </div>
+                    <div class="text-xs font-medium text-slate-300 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-700/70">
+                        ${data.takeaway}
+                    </div>
+                </div>
+                <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                    <div class="h-full bg-gradient-to-r ${data.barColor} rounded-full transition-all duration-500" style="width: ${data.barPercent}"></div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-3.5 rounded-xl border border-slate-800/80">
+                    <strong class="text-white">Simple Analogy:</strong> ${data.eli5}
+                </p>
+            `;
+        }
+
+        // 4. Interactive 4 Strategies Explorer
+        const strategiesData = [
+            {
+                number: "Strategy 01",
+                title: "Fostering Economic Growth",
+                badge: "Growing the Pie",
+                badgeColor: "text-emerald-300 bg-emerald-500/15 border-emerald-400/25",
+                eli5: "Instead of shrinking the debt overnight, you grow the country's income faster than the debt grows—just like getting a big promotion makes an old student loan feel much smaller.",
+                howItWorks: "Higher productivity, technological innovation, and business investment expand GDP and naturally boost tax revenues without necessarily raising tax rates.",
+                tradeoff: "Requires sustained productivity gains and favorable economic conditions over many years."
+            },
+            {
+                number: "Strategy 02",
+                title: "Increasing Taxes",
+                badge: "Raising Revenue",
+                badgeColor: "text-sky-300 bg-sky-500/15 border-sky-400/25",
+                eli5: "Bringing more money into the household budget so there is enough cash to pay the monthly bills without swiping the credit card.",
+                howItWorks: "Raising income, corporate, or consumption taxes increases federal revenue directly, narrowing or eliminating the annual budget deficit.",
+                tradeoff: "Politically unpopular and, if raised too steeply, can slow down consumer spending and business investment."
+            },
+            {
+                number: "Strategy 03",
+                title: "Reducing Government Spending",
+                badge: "Trimming Expenses",
+                badgeColor: "text-amber-300 bg-amber-500/15 border-amber-400/25",
+                eli5: "Cutting back on monthly expenses so the government lives within what it collects in taxes.",
+                howItWorks: "Slowing the growth of federal programs, reforming entitlement spending, or cutting discretionary budgets reduces how much new debt the Treasury must issue.",
+                tradeoff: "Difficult choices over popular public services, defense, healthcare, and retirement programs."
+            },
+            {
+                number: "Strategy 04",
+                title: "Allowing Controlled Inflation",
+                badge: "Eroding Real Debt Value",
+                badgeColor: "text-rose-300 bg-rose-500/15 border-rose-400/25",
+                eli5: "If you owe $100 today, and ten years later a loaf of bread costs $50, that old $100 debt feels much easier to pay back in future dollars.",
+                howItWorks: "Moderate inflation reduces the real purchasing-power value of fixed-rate debt over time, easing the burden on the borrower.",
+                tradeoff: "Acts as a hidden tax on everyday savers and families through higher living costs, and risks spooking bond investors."
+            }
+        ];
+
+        function selectStrategy(index) {
+            const strat = strategiesData[index];
+            const panel = document.getElementById('strategy-panel');
+
+            // Update tab button styles
+            document.querySelectorAll('.strategy-tab').forEach((btn, i) => {
+                const label = btn.querySelector('div:first-child');
+                const title = btn.querySelector('div:last-child');
+                if (i === index) {
+                    btn.className = "strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-blue-600/25 border-sky-400 shadow-lg shadow-sky-950/40";
+                    label.className = "text-xs font-bold uppercase tracking-wider text-sky-300 mb-1";
+                    title.className = "font-display font-bold text-white text-sm sm:text-base";
+                } else {
+                    btn.className = "strategy-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-slate-950/50 border-slate-700/60 hover:border-slate-500";
+                    label.className = "text-xs font-bold uppercase tracking-wider text-slate-400 mb-1";
+                    title.className = "font-display font-bold text-slate-200 text-sm sm:text-base";
+                }
+            });
+
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">${strat.number}</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">${strat.title}</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold border ${strat.badgeColor}">
+                        ${strat.badge}
+                    </span>
+                </div>
+                <div class="article-body space-y-4 text-slate-200 leading-[1.7] max-w-[72ch]">
+                    <p class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-slate-200">
+                        <strong class="text-sky-300">Explained Simply:</strong> ${strat.eli5}
+                    </p>
+                    <p><strong class="text-white">How it works:</strong> ${strat.howItWorks}</p>
+                    <p class="text-sm text-slate-400"><strong class="text-slate-200">The Catch:</strong> ${strat.tradeoff}</p>
+                </div>
+            `;
+        }
+
+        // Initialize default interactive states on load
+        window.addEventListener('DOMContentLoaded', () => {
+            switchMetric('debt');
+            selectStrategy(0);
+            updateReadingProgress();
+        });
+    </script>
+</body>
+</html>
